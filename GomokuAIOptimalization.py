@@ -101,7 +101,6 @@ def _count_pattern(board, player, row, col, dr, dc):
     count = 1
     open_ends = 0
 
-    # Cek ke depan
     nr, nc = row + dr, col + dc
     while is_valid(nr, nc) and board[nr][nc] == player:
         count += 1
@@ -110,7 +109,6 @@ def _count_pattern(board, player, row, col, dr, dc):
     if is_valid(nr, nc) and board[nr][nc] == EMPTY:
         open_ends += 1
 
-    # Cek ke belakang
     nr, nc = row - dr, col - dc
     while is_valid(nr, nc) and board[nr][nc] == player:
         count += 1
@@ -448,7 +446,7 @@ class Benchmark:
             board_copy = copy.deepcopy(board_state)
             start = time.perf_counter()
             move, score, nodes = ai.get_best_move(board_copy)
-            elapsed = (time.perf_counter() - start) * 1000   # ms
+            elapsed = (time.perf_counter() - start) * 1000  
 
             print(f"\n {name}")
             print(f"  Langkah terbaik  : baris {move[0]+1}, kolom {move[1]+1}")
